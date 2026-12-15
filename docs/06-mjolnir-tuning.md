@@ -11,7 +11,7 @@ on_unknown: stop
 
 This stage is optional. It starts after [Mjölnir boots](04b-mjolnir.md). Work on one change at a time and keep USB ADB available throughout. The commands below use PowerShell on the host.
 
-**Ready-made option:** [HDX Pack v5](https://github.com/IFD-OCO/mjolnir-thor-addon/releases/tag/v5) packages the boot, CPU and screen-off Wi-Fi changes measured on the reference tablet as a TWRP install/uninstall ZIP pair. Follow its README compatibility checks. The manual trials below remain for changes the pack does not cover.
+**Ready-made option:** [HDX Pack v6](https://github.com/IFD-OCO/mjolnir-thor-addon/releases/tag/v6) packages the boot, CPU and screen-off Wi-Fi changes measured on the reference tablet as a TWRP install/uninstall ZIP pair. Follow its README compatibility checks. If v4 or v5 is installed, remove it with its own uninstall ZIP first. The manual trials below remain for changes the pack does not cover.
 
 **[Rollback limits](rollback.md)** — Save prior settings, package states, app data and firewall rules. Print Spooler and Seedvault were re-enabled on the tablet. Exact settings and firewall restoration are Unverified.
 
@@ -28,7 +28,7 @@ $Serial = $env:ANDROID_SERIAL
 python.exe -B .\scripts\identity.py check device
 if ($LASTEXITCODE) { throw 'Wrong stage 00 identity or resized layout' }
 $UsbSerial = (& $Adb -d get-serialno | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or $UsbSerial -ne $Serial) { throw 'Expected one USB tablet matching DEVICE_SERIAL.' }
+if ($LASTEXITCODE -ne 0 -or $UsbSerial -ne $Serial) { throw 'Expected one USB tablet matching ANDROID_SERIAL.' }
 $State = (& $Adb -s $Serial get-state | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or $State -ne 'device') { throw 'USB ADB is unavailable or unauthorized.' }
 $Product = (& $Adb -s $Serial shell getprop ro.product.device | Out-String).Trim()

@@ -161,7 +161,7 @@ python -B scripts/backup_inventory.py check-device A "$SDB_SOURCE"
 restore_map | cmp - "$O/restore.map"
 ```
 
-> HUMAN ACTION REQUIRED: Approve only `rollback.restore` for the named SDB set on the matching layout. Current boot, system and app data will be overwritten. Undo is Unverified. Require clean restore logs and independent checks of boot, system and sample files.
+> HUMAN ACTION REQUIRED: Approve only `rollback.restore` for the named SDB set on the matching layout. Current boot, system and app data will be overwritten. Undoing this restore is Unverified, so first back up any data created after the original backup. Require clean restore logs and independent checks of boot, system and sample files.
 
 ```bash
 r 'twrp restore pre_rom'
