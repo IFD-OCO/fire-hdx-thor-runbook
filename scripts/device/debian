@@ -1,0 +1,37 @@
+#!/system/bin/sh
+# Run a command or start a shell in the Debian armhf root filesystem.
+set -e
+
+root=/data/debian
+test -x "$root/lib/ld-linux-armhf.so.3"
+test -x "$root/usr/sbin/chroot"
+
+mount_once() {
+  target=$1
+  shift
+  grep -Fq " $target " /proc/mounts || mount "$@" "$target"
+}
+
+mount_once "$root/proc" -t proc proc
+mount_once "$root/sys" -t sysfs sysfs
+mount_once "$root/dev" -o bind /dev
+mount_once "$root/dev/pts" -t devpts devpts
+mkdir -p "$root/dev/shm"
+mount_once "$root/dev/shm" -t tmpfs tmpfs
+if [ -d /data/media/0 ]; then
+  mkdir -p "$root/sdcard"
+  mount_once "$root/sdcard" -o bind /data/media/0
+fi
+
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export HOME=/root TERM="${TERM:-xterm-256color}" LANG=C.UTF-8
+unset LD_PRELOAD ANDROID_ROOT ANDROID_DATA BOOTCLASSPATH
+
+# This Android build lacks chroot. Run Debian's binary with its own loader.
+if [ "$#" -eq 0 ]; then
+  set -- /bin/bash -l
+else
+  set -- /usr/bin/env "$@"
+fi
+exec "$root/lib/ld-linux-armhf.so.3" --library-path "$root/lib/arm-linux-gnueabihf" \
+  "$root/usr/sbin/chroot" "$root" "$@"

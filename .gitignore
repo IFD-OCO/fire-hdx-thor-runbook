@@ -1,0 +1,22 @@
+# Private session files and external artifacts
+bin/
+codes/
+logs/
+original/
+readback-*/
+*.code
+*.img
+*.mbn
+*.bin
+*.bak
+*.log
+*.zip
+*.exe
+*.apk
+*.tar*
+*.pub
+*.pem
+*.key
+*.table
+*.win*
+last.md

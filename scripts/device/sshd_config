@@ -1,0 +1,18 @@
+# The installer adds a ListenAddress for the configured tablet IPv4 address.
+Port 22
+AddressFamily inet
+Protocol 2
+HostKey /data/ssh/ssh_host_ed25519_key
+HostKey /data/ssh/ssh_host_rsa_key
+AuthorizedKeysFile /data/ssh/authorized_keys
+# Android owns /data as system. The installer keeps /data/ssh root-owned and 0700.
+StrictModes no
+AllowUsers root
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+ChallengeResponseAuthentication no
+PidFile /data/ssh/sshd.pid
+SetEnv ANDROID_DATA=/data ANDROID_ROOT=/system
