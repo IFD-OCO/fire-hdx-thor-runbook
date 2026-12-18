@@ -13,3 +13,5 @@ On 2026-12-13 one locked Fire OS 4.5.5.3 tablet reached Mjölnir 1.0 (Android 16
 **Risk:** Flashing or repartitioning can erase data or permanently disable the tablet or a wrongly selected disk. Proceed at your own risk.
 
 **Companion add-on:** after Mjölnir boots, [HDX Pack v6](https://github.com/IFD-OCO/mjolnir-thor-addon/releases/tag/v6) adds faster boot and screen-off Wi-Fi reconnection as a TWRP ZIP. See [06](docs/06-mjolnir-tuning.md).
+
+**Updates:** new results and releases are posted on X: [@IFD_OCO](https://x.com/IFD_OCO). Questions go to [Issues](https://github.com/IFD-OCO/fire-hdx-thor-runbook/issues).
